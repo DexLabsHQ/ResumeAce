@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  verification: {
+    google: "dRrcRz2eaG5L1HtM9yvFqsnmtIFK9d-Q_Lmruzi-28Q",
+  },
+};
 // app/layout.tsx
 
 import { Analytics } from "@vercel/analytics/next";

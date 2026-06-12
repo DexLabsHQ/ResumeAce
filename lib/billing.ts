@@ -14,11 +14,11 @@ export type Plan =
 export interface UserProfile {
   id: string;
   resume_upload_count: number | null;
-  monthly_reset_date: string | null;
+  daily_reset_date: string | null;
   created_at: string | null;
 }
 
-const FREE_MONTHLY_LIMIT = 3;
+const FREE_DAILY_LIMIT = 3;
 
 /** Fetch user profile, creating one if it doesn't exist */
 
@@ -41,6 +41,7 @@ export async function getUserProfile(userId: string): Promise<UserProfile> {
   .insert({
     id: userId,
     resume_upload_count: 0,
+    daily_reset_date: new Date().toISOString(),
   })
   .select()
   .single();
@@ -97,25 +98,32 @@ if (
   return { allowed: true };
 }
 
-  const resetDate = new Date(
-  profile.monthly_reset_date ?? new Date().toISOString()
-);
-  const now = new Date();
-  const monthAgo = new Date(
-    now.getFullYear(),
-    now.getMonth() - 1,
-    now.getDate()
-  );
-
-  if (resetDate < monthAgo) {
-    await resetMonthlyUsage(userId);
+  if (!profile.daily_reset_date) {
+    await resetDailyUsage(userId);
     return { allowed: true };
   }
 
-  if ((profile.resume_upload_count ?? 0) >= FREE_MONTHLY_LIMIT) {
+const lastResetDay =
+  profile.daily_reset_date.split("T")[0];
+
+const today =
+  new Date().toISOString().split("T")[0];
+
+const isNewDay = lastResetDay !== today;
+
+console.log("lastResetDay:", lastResetDay);
+console.log("today:", today);
+console.log("isNewDay:", isNewDay);
+
+if (isNewDay) {
+  await resetDailyUsage(userId);
+  return { allowed: true };
+}
+
+  if ((profile.resume_upload_count ?? 0) >= FREE_DAILY_LIMIT) {
     return {
       allowed: false,
-      reason: `You've reached your free monthly limit of ${FREE_MONTHLY_LIMIT} resume checks. Upgrade to Pro for unlimited analysis.`,
+      reason: `You've reached your free daily limit of ${FREE_DAILY_LIMIT} resume checks. Upgrade to Pro for unlimited analysis.`,
     };
   }
 
@@ -148,8 +156,8 @@ export async function incrementResumeUsage(
   }
 }
 
-/** Reset monthly upload count */
-export async function resetMonthlyUsage(
+/** Reset daily upload count */
+export async function resetDailyUsage(
   userId: string
 ): Promise<void> {
   const supabase = createClient();
@@ -158,7 +166,7 @@ export async function resetMonthlyUsage(
     .from("profiles")
     .update({
       resume_upload_count: 0,
-      monthly_reset_date: new Date().toISOString(),
+      daily_reset_date: new Date().toISOString(),
     })
     .eq("id", userId);
 }

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
+import AuthCTAButton from "./AuthCTAButton";
 
 /**
  * CTA Section
@@ -52,17 +53,24 @@ export default function CTA() {
           </p>
 
           {/* CTA button */}
-          <motion.a
-            href="#"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ duration: 0.15 }}
+          <motion.div
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ duration: 0.15 }}
+        >
+          <AuthCTAButton
             className="inline-flex items-center gap-2 bg-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-shadow"
-            style={{ color: "#4338ca" }}
           >
-            Start Free
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </motion.a>
+            <span style={{ color: "#4338ca" }}>
+              Start Free
+            </span>
+            <ArrowRight
+              className="w-4 h-4"
+              aria-hidden="true"
+              style={{ color: "#4338ca" }}
+            />
+          </AuthCTAButton>
+        </motion.div>
 
           {/* Reassurance */}
           <p className="mt-4 text-sm" style={{ color: "#a5b4fc" }}>

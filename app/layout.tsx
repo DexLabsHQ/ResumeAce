@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Head from "next/head";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -60,6 +61,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <Head>
+        <meta
+          name="google-site-verification"
+          content="dRrcRz2eaG5L1HtM9yvFqsnmtIFK9d-Q_Lmruzi-28Q"
+        />
+      </Head>
+
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >

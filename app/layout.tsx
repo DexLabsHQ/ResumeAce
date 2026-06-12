@@ -1,31 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  verification: {
-    google: "dRrcRz2eaG5L1HtM9yvFqsnmtIFK9d-Q_Lmruzi-28Q",
-  },
-};
-// app/layout.tsx
-
 import { Analytics } from "@vercel/analytics/next";
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <body>
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  );
-}
+import "./globals.css";
 
 /* ─── Fonts ──────────────────────────────────────────────────────── */
 const inter = Inter({
@@ -43,6 +19,11 @@ export const metadata: Metadata = {
   title: "ResumeAce AI — AI Resume Checker for Indian Students & Freshers",
   description:
     "Upload your resume, paste a job description, and instantly improve your ATS score, missing keywords, and interview readiness. Built for Indian students and freshers.",
+
+  verification: {
+    google: "dRrcRz2eaG5L1HtM9yvFqsnmtIFK9d-Q_Lmruzi-28Q",
+  },
+
   keywords: [
     "resume checker india",
     "ATS score",
@@ -51,17 +32,20 @@ export const metadata: Metadata = {
     "BCA MCA resume",
     "job seeker india",
   ],
+
   openGraph: {
     title: "ResumeAce AI",
     description: "AI-powered resume checker for Indian students and freshers",
     type: "website",
     locale: "en_IN",
   },
+
   twitter: {
     card: "summary_large_image",
     title: "ResumeAce AI",
     description: "AI-powered resume checker for Indian students and freshers",
   },
+
   robots: {
     index: true,
     follow: true,
@@ -80,6 +64,7 @@ export default function RootLayout({
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   getUserProfile,
   getUserPlan,
+  resetDailyUsage,
 } from "@/lib/billing";
 import { FileText, Target, Zap, LogOut, LayoutDashboard } from "lucide-react";
 import PlanBadge from "@/components/PlanBadge";
@@ -13,8 +14,22 @@ export default async function DashboardPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const profile = await getUserProfile(user.id);
-  const plan = await getUserPlan(user.id);
+let profile = await getUserProfile(user.id);
+const plan = await getUserPlan(user.id);
+
+// Keep dashboard usage in sync with daily reset logic
+if (profile.daily_reset_date) {
+  const lastResetDay =
+    profile.daily_reset_date.split("T")[0];
+
+  const today =
+    new Date().toISOString().split("T")[0];
+
+  if (lastResetDay !== today) {
+    await resetDailyUsage(user.id);
+    profile = await getUserProfile(user.id);
+  }
+}
   const isPro =
   plan === "pro_monthly" ||
   plan === "pro_lifetime";

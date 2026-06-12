@@ -4,6 +4,7 @@ import { generateMetadata as genMeta } from "@/lib/seo";
 import { BLOG_POSTS, getPostBySlug } from "@/lib/blog/posts";
 import { ArrowLeft, ArrowRight, Clock, Tag } from "lucide-react";
 import type { Metadata } from "next";
+import AuthCTAButton from "@/components/AuthCTAButton";
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
@@ -34,9 +35,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="font-bold text-lg text-indigo-600">⚡ ResumeAce AI</Link>
-          <Link href="/login" className="text-sm font-semibold bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
-            Get Started Free
-          </Link>
+          <AuthCTAButton className="text-sm font-semibold bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+          Get Started Free
+          </AuthCTAButton>
         </div>
       </header>
 
@@ -78,9 +79,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <div className="mt-12 bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-8 text-center">
           <h3 className="text-xl font-extrabold text-white mb-2">Check your resume with AI</h3>
           <p className="text-indigo-100 text-sm mb-5">Get an instant ATS score and actionable suggestions — free for Indian students.</p>
-          <Link href="/login" className="inline-flex items-center gap-2 bg-white text-indigo-700 font-bold px-5 py-2.5 rounded-xl hover:bg-indigo-50 transition text-sm">
-            Try Free <ArrowRight className="w-4 h-4" />
-          </Link>
+          <AuthCTAButton className="inline-flex items-center gap-2 bg-white text-indigo-700 font-bold px-6 py-3 rounded-xl hover:bg-indigo-50 transition">
+          Try Free
+          <ArrowRight className="w-4 h-4" />
+          </AuthCTAButton>
         </div>
 
         {/* Related */}

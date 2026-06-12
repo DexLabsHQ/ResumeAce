@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://resumeace.ai/sitemap.xml
+Sitemap: https://resume-ace-eight.vercel.app/sitemap.xml

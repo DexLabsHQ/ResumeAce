@@ -14,7 +14,7 @@ export function cn(...classes: (string | undefined | null | false)[]): string {
 
 /**
  * Formats a number as Indian Rupees string.
- * Usage: formatINR(149) → "₹149"
+ * Usage: formatINR(149) → "₹99"
  */
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString("en-IN")}`;

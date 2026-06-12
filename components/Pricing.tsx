@@ -32,7 +32,7 @@ const PLANS: PricingPlan[] = [
   },
   {
     name: "Premium",
-    price: "₹149",
+    price: "₹99",
     period: "per month",
     description: "For serious job seekers who want every advantage.",
     features: [

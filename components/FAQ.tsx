@@ -34,7 +34,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     question: "How many free resume checks do I get?",
     answer:
-      "You get 3 free resume checks per day on the Free plan — no credit card required. If you need unlimited checks along with premium features like cover letters and LinkedIn summaries, you can upgrade to Premium at ₹149/month.",
+      "You get 3 free resume checks per day on the Free plan — no credit card required. If you need unlimited checks along with premium features like cover letters and LinkedIn summaries, you can upgrade to Premium at ₹99/month.",
   },
 ];
 

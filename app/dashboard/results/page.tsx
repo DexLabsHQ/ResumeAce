@@ -44,7 +44,9 @@ export default function ResultsPage() {
     try {
       const parsed = JSON.parse(stored);
       setData(parsed);
-      setIsPro(parsed?.plan === "pro");
+      console.log("resumeAnalysis data:", parsed);
+console.log("plan:", parsed?.plan);
+      setIsPro(["pro_monthly", "pro_lifetime"].includes(parsed?.plan));
     } catch { router.replace("/dashboard/resume"); }
   }, [router]);
 
@@ -137,20 +139,39 @@ export default function ResultsPage() {
             </div>
           </div>
         </div>
-
         {/* Suggestions */}
-        <div className="bg-white rounded-2xl border p-6">
-          <div className="flex gap-2 mb-4">
-            <Lightbulb className="w-4 h-4 text-indigo-600" />
-            <h2 className="font-bold">Improvement Suggestions</h2>
-          </div>
-          <div className="space-y-3">
-            {[...atsScore.suggestions, ...aiAnalysis.suggestions].slice(0, 5).map((s, i) => (
-              <div key={i} className="bg-slate-50 rounded-xl px-4 py-3 text-sm">{s}</div>
-            ))}
-          </div>
-        </div>
+{isPro ? (
+  <div className="bg-white rounded-2xl border p-6">
+    <div className="flex gap-2 mb-4">
+      <Lightbulb className="w-4 h-4 text-indigo-600" />
+      <h2 className="font-bold">Improvement Suggestions</h2>
+    </div>
 
+    <div className="space-y-3">
+      {[...atsScore.suggestions, ...aiAnalysis.suggestions]
+        .slice(0, 5)
+        .map((s, i) => (
+          <div
+            key={i}
+            className="bg-slate-50 rounded-xl px-4 py-3 text-sm"
+          >
+            {s}
+          </div>
+        ))}
+    </div>
+  </div>
+) : (
+  <div className="bg-white rounded-2xl border p-6">
+    <div className="flex gap-2 mb-4">
+      <Lightbulb className="w-4 h-4 text-indigo-600" />
+      <h2 className="font-bold">Improvement Suggestions</h2>
+    </div>
+
+    <p className="text-sm text-slate-500">
+      Upgrade to Pro to unlock AI-powered improvement suggestions.
+    </p>
+  </div>
+)}
         {/* JD Matcher */}
         <div className="bg-white rounded-2xl border p-6">
           <div className="flex gap-2 mb-3">
@@ -180,11 +201,27 @@ export default function ResultsPage() {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs uppercase text-slate-400 mb-2">Missing</p>
-                  <div className="flex flex-wrap gap-2">
-                    {jdMatch.missing.map(k => <span key={k} className="bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs">{k}</span>)}
-                  </div>
-                </div>
+  <p className="text-xs uppercase text-slate-400 mb-2">
+    {isPro ? "Missing" : "Advanced Analysis"}
+  </p>
+
+  {isPro ? (
+    <div className="flex flex-wrap gap-2">
+      {jdMatch.missing.map(k => (
+        <span
+          key={k}
+          className="bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs"
+        >
+          {k}
+        </span>
+      ))}
+    </div>
+  ) : (
+    <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-700">
+      Upgrade to Pro to see missing keywords and detailed JD analysis.
+    </div>
+  )}
+</div>
               </div>
               <div className="bg-indigo-50 rounded-xl px-4 py-3 text-sm text-slate-700">
                 {jdMatch.recommendation}

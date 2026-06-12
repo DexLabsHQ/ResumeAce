@@ -5,7 +5,7 @@
  */
 
 export const SITE_NAME = "ResumeAce AI";
-export const SITE_URL  = "https://resumeace.ai"; // Update on deployment
+export const SITE_URL  = "https://resume-ace-eight.vercel.app"; // Update on deployment
 
 export const SEO = {
   title:       `${SITE_NAME} — AI Resume Checker for Indian Students & Freshers`,

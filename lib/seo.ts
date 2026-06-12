@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const BASE_URL = "https://resumeace.ai";
+const BASE_URL = "https://resume-ace-eight.vercel.app";
 const SITE_NAME = "ResumeAce AI";
 const DEFAULT_DESCRIPTION =
   "AI-powered resume checker for Indian students and freshers. Get ATS score, keyword gaps, and career roadmaps instantly.";

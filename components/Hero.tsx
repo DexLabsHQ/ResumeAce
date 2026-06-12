@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -81,6 +83,18 @@ const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
 };
 
 export default function Hero() {
+  const [ctaHref, setCtaHref] = useState("/login");
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) {
+        setCtaHref("/dashboard");
+      }
+    });
+  }, []);
+
   return (
     <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
       <div className="absolute inset-0 -z-10" aria-hidden="true">
@@ -124,7 +138,7 @@ export default function Hero() {
             >
               {/* Try Free → /login */}
               <a
-                href="/login"
+                href={ctaHref}
                 className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 shadow-md shadow-indigo-200 hover:shadow-lg hover:shadow-indigo-200"
               >
                 Try Free

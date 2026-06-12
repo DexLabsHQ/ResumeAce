@@ -33,3 +33,7 @@ next-env.d.ts
 
 # Vercel
 .vercel
+
+# Temporary project structure exports
+structure.txt
+git-structure.txt

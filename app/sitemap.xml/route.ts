@@ -1,6 +1,6 @@
 import { BLOG_POSTS } from "@/lib/blog/posts";
 
-const BASE = "https://resumeace.ai";
+const BASE = "https://resume-ace-eight.vercel.app";
 
 const STATIC_ROUTES = [
   "",

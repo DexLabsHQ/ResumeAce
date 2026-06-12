@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check, Zap } from "lucide-react";
+import AuthCTAButton from "./AuthCTAButton";
 
 /** Shape of a pricing plan */
 interface PricingPlan {
@@ -37,7 +38,6 @@ const PLANS: PricingPlan[] = [
     description: "For serious job seekers who want every advantage.",
     features: [
       "Unlimited resume checks",
-      "Cover letter generator",
       "LinkedIn summary writer",
       "Interview question prep",
       "Resume bullet improvements",
@@ -46,6 +46,22 @@ const PLANS: PricingPlan[] = [
     cta: "Upgrade to Premium",
     highlighted: true,
     badge: "Most Popular",
+  },
+
+  {
+    name: "Lifetime",
+    price: "₹1499",
+    period: "one-time",
+    description: "Pay once, use forever.",
+    features: [
+      "Everything in Premium",
+      "All future updates included",
+      "Lifetime access",
+      "Best value for placement season",
+    ],
+    cta: "Get Lifetime Access",
+    highlighted: true,
+    badge: "Best Value",
   },
 ];
 
@@ -79,7 +95,7 @@ export default function Pricing() {
         </motion.div>
 
         {/* Plans grid */}
-        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {PLANS.map((plan, i) => (
             <motion.div
               key={plan.name}
@@ -146,17 +162,24 @@ export default function Pricing() {
               </ul>
 
               {/* CTA button */}
-              <a
-                href="#"
+              <AuthCTAButton
+                loggedInHref={
+                  plan.name === "Free"
+                    ? "/dashboard"
+                    : "/dashboard/upgrade"
+                }
+                loggedOutHref="/login"
                 className={`flex items-center justify-center gap-2 w-full font-semibold py-3 rounded-xl transition-all duration-200 ${
                   plan.highlighted
                     ? "bg-white text-indigo-600 hover:bg-indigo-50"
                     : "bg-indigo-600 text-white hover:bg-indigo-700"
                 }`}
-              >
-                {plan.highlighted && <Zap className="w-4 h-4 fill-current" aria-hidden="true" />}
+                >
+                {plan.highlighted && (
+                  <Zap className="w-4 h-4 fill-current" aria-hidden="true" />
+                )}
                 {plan.cta}
-              </a>
+              </AuthCTAButton>
             </motion.div>
           ))}
         </div>

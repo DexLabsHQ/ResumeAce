@@ -42,9 +42,18 @@ export default function Footer() {
           </nav>
 
           {/* Copyright */}
-          <p className="text-sm text-slate-500">
-            © {year} ResumeAce AI. All rights reserved.
-          </p>
+          <div className="text-center sm:text-right">
+            <p className="text-sm text-slate-500">
+              © {year} ResumeAce AI. All rights reserved.
+            </p>
+
+            <a
+              href="mailto:resumeaceai@gmail.com"
+              className="text-sm text-slate-400 hover:text-white transition-colors"
+            >
+              Support: resumeaceai@gmail.com
+            </a>
+          </div>
 
         </div>
       </div>
